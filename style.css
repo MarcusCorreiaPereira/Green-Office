@@ -1,0 +1,291 @@
+/* MAINS CSS */
+:root {
+  --header-height: 100px;
+  --navMenu-height: 50px;
+  --img-largest: 400px;
+  --video-largest: 300px;
+}
+
+body {
+  background-color: #efe1c8;
+  font-size: 25px;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 101vh;
+  margin: 0;
+  padding-top: calc(var(--header-height) + var(--navMenu-height));
+  color: #060606;
+}
+
+/* HEADER CSS */
+header {
+  background-color: #e4d7c2;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: var(--header-height);
+  max-height: 100px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  justify-content: left;
+  align-items: center;
+}
+
+.headerImg {
+  height: calc(var(--header-height) * 0.8);
+  padding-left: 15px;
+}
+
+.headerImg:hover {
+  cursor: pointer;
+}
+
+.headerText {
+  font-size: 40px;
+  padding-left: 16px;
+  font-family: Courier, monospace;
+}
+
+/* NAVIGATION MENU CSS */
+#navMenu {
+  position: fixed;
+  right: 0;
+  top: var(--header-height);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  background-color: #e8d9c0;
+  border: 1px solid #f1e3ca;
+  width: 100%;
+  height: var(--navMenu-height);
+  z-index: 1000;
+}
+
+#navMenu a {
+  display: flex;
+  padding-left: 16px;
+  padding-right: 16px;
+  text-decoration: none;
+  color: #060606;
+  font-size: 26px;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+  height: var(--navMenu-height);
+  justify-content: center;
+  align-items: center;
+}
+
+#navMenu a:hover {
+  background-color: #e4d7c2;
+}
+
+/* SECTIONS CSS */
+#homeSection, #foundationSection, #methodologySection, #virtualSection, #referencesSection {
+  min-height: 101vh;
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 50px;
+}
+
+#homeSection.active, #foundationSection.active, #methodologySection.active, #virtualSection.active, #referencesSection.active {
+  display: flex;
+}
+
+/* CONTENT CSS */
+.fV {
+  flex-direction: column;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.f {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contentBox {
+  margin: 40px 0;
+  width: 90%;
+}
+
+.contentBoxImg {
+  flex: 1;
+}
+
+.contentImgH {
+  width: calc(var(--img-largest));
+  height: fit-content;
+}
+
+.contentImgV {
+  height: calc(var(--img-largest));
+  width: fit-content;
+}
+
+.contentVideo {
+  width: calc(var(--img-largest));
+  height: fit-content;
+}
+
+.contentBoxText {
+  flex: 2;
+}
+
+.contentTitle {
+  font-size: 32px;
+  margin: 32px 8px 16px 8px;
+  width: 70%;
+}
+
+.contentParagraph {
+  width: 70%;
+  justify-self: center;
+}
+
+.contentReferences {
+  width: 70%;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* FOOTER CSS */
+footer {
+  background-color: #e8d9c0;
+  display: flex;
+  justify-content: end;
+  align-items: end;
+  padding: 8px;
+}
+
+/* MEDIA QUERY FOR SCREENS UP TO 910px */
+@media screen and (max-width: 910px) {
+  /* Adjust header for smaller screens */
+  .headerText {
+    font-size: 30px;
+    text-align: center;
+  }
+
+  .headerImg {
+    height: calc(var(--header-height) * 0.6);
+    max-width: 60px;
+  }
+
+  /* Stack navigation menu items vertically with reduced height */
+  #navMenu {
+    flex-direction: column;
+    height: auto;
+    top: calc(var(--header-height));
+  }
+
+  #navMenu a {
+    font-size: 18px;
+    padding: 8px;
+    width: 100%;
+    text-align: center;
+    height: 18px;
+  }
+
+  /* Adjust body padding to account for taller header */
+  body {
+    padding-top: calc(var(--header-height) + 150px + 50px);
+  }
+
+  /* Scale down images and videos */
+  .contentImgH, .contentImgV, .contentVideo {
+    width: 100%;
+    max-width: calc(var(--img-largest) * 0.8);
+    height: auto;
+  }
+
+  /* Reduce padding for content text, now using width with smaller font */
+  .contentParagraph {
+    width: 85%;
+    font-size: 18px;
+  }
+
+  .contentReferences {
+    width: 85%;
+    box-sizing: border-box;
+    max-width: 100%;
+    word-wrap: break-word;
+    font-size: 18px;
+  }
+
+  .contentTitle {
+    font-size: 28px;
+    margin: 16px 8px;
+    width: 85%;
+  }
+
+  /* Ensure content box remains centered */
+  .contentBox {
+    width: 95%;
+    margin: 20px 0;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contentBoxImg, .contentBoxText {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  /* Reduce footer text size */
+  footer {
+    font-size: 16px;
+  }
+}
+
+/* MEDIA QUERY FOR SCREENS UP TO 350px */
+@media screen and (max-width: 350px) {
+  /* Reduce paragraph font size */
+  .contentParagraph {
+    font-size: 16px;
+    width: 90%;
+  }
+
+  .contentReferences {
+    font-size: 16px;
+    width: 90%;
+    word-wrap: break-word;
+  }
+
+  .contentTitle {
+    font-size: 24px;
+    width: 90%;
+  }
+
+  /* Keep images visible but scaled down */
+  .contentImgH, .contentImgV, .contentVideo {
+    max-width: 200px;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Adjust navigation menu text */
+  #navMenu a {
+    font-size: 16px;
+    height: 16px;
+  }
+
+  /* Adjust header text */
+  .headerText {
+    font-size: 24px;
+  }
+
+  /* Set vertical layout for content */
+  .contentBox {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contentBoxImg, .contentBoxText {
+    width: 100%;
+    margin: 10px 0;
+  }
+}
